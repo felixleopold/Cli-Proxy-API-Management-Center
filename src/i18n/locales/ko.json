@@ -1631,6 +1631,14 @@
     }
   },
   "quota_forecast": {
+    "notice_by": "주간 한도 초기화 예정 {{time}}까지",
+    "notice_before": "주간 한도 초기화 예정 {{time}} 이전",
+    "notice_around": "주간 한도 초기화 예정 {{time}}경",
+    "notice_at": "주간 한도 초기화 예정 {{time}} 정각",
+    "notice_expected": "주간 한도 초기화 예정 {{time}}",
+    "notice_announced": "주간 한도 초기화 공지 게시일 {{time}}",
+    "notice_reported": "주간 한도 조기 충전 소식 게시일 {{time}}",
+    "notice_observed": "이곳에서 확인한 주간 한도 조기 충전 횟수: {{count}}",
     "accounts_one": "계정 {{count}}개",
     "accounts_other": "계정 {{count}}개",
     "of": "/ {{capacity}}",

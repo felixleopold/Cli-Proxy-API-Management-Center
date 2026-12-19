@@ -1588,6 +1588,14 @@
     "precise_save_recovery_required": "Không thể đọc lại kết quả lưu. Đã tạm dừng chỉnh sửa. Lưu lại để khôi phục mốc cơ sở của bản nháp, hoặc tải lại cấu hình."
   },
   "quota_forecast": {
+    "notice_by": "Đã thông báo đặt lại hạn mức tuần chậm nhất vào {{time}}",
+    "notice_before": "Đã thông báo đặt lại hạn mức tuần trước {{time}}",
+    "notice_around": "Đã thông báo đặt lại hạn mức tuần khoảng {{time}}",
+    "notice_at": "Đã thông báo đặt lại hạn mức tuần lúc {{time}}",
+    "notice_expected": "Đã thông báo đặt lại hạn mức tuần {{time}}",
+    "notice_announced": "Thông báo đặt lại hạn mức tuần đăng lúc {{time}}",
+    "notice_reported": "Tin về việc bổ sung sớm hạn mức tuần đăng lúc {{time}}",
+    "notice_observed": "Số lần bổ sung sớm hạn mức tuần ghi nhận tại đây: {{count}}",
     "accounts_one": "{{count}} tài khoản",
     "accounts_other": "{{count}} tài khoản",
     "of": "trên {{capacity}}",

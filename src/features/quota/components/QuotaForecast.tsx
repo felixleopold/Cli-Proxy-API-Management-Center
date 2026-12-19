@@ -67,6 +67,8 @@ import {
 import { readForecastPrefs, writeForecastPrefs, type ForecastPrefs } from '../quotaForecastPrefs';
 import { formatMultiplier, shareLeft } from '../planMultipliers';
 import type { QuotaHistoryState } from '../hooks/useQuotaHistory';
+import { useResetNotices } from '../hooks/useResetNotices';
+import { formatCountdown } from './countdown';
 import { useUsagePool } from '../hooks/useUsagePool';
 import { overrideTarget, poolProviders } from '../usagePoolModel';
 import { HoverCard, InfoHint } from './HoverCard';
@@ -144,6 +146,7 @@ export function QuotaForecast({
   const resolvedTheme = useThemeStore((state) => state.resolvedTheme);
   const tick = useNow(nowProp === undefined);
   const nowMs = nowProp ?? tick;
+  const notices = useResetNotices(nowMs);
 
   // Everything loaded draws the past range; the forecast itself stays on the last two weeks.
   const samples = history.status === 'ok' ? history.samples : null;
@@ -229,6 +232,7 @@ export function QuotaForecast({
       /** Remaining as a whole percent of `of`. */
       share: (remaining: number, of: number) => whole.format((shareLeft(remaining, of) ?? 0) * 100),
       when: (ms: number) => (Math.abs(ms - nowMs) < 6 * DAY_MS ? when : whenWithDate).format(ms),
+      datedTime: (ms: number) => whenWithDate.format(ms),
       date: (ms: number) => date.format(ms),
       hour: (hour: number) => clockHour.format(new Date(2000, 0, 1, hour)),
     };
@@ -825,6 +829,17 @@ export function QuotaForecast({
           );
         }
 
+        const providerNotices = notices
+          .filter((notice) => notice.provider === provider)
+          .map((notice) => {
+            const atMs = notice.expectedMs ?? notice.postedMs;
+            const time = numbers.datedTime(atMs);
+            const label =
+              notice.expectedMs !== undefined
+                ? t(`quota_forecast.notice_${notice.qualifier ?? 'expected'}`, { time })
+                : t(`quota_forecast.notice_${notice.status}`, { time });
+            return { ...notice, atMs, label };
+          });
         const drainPace = summary.pacePerHour * (drainHourly ? 1 : 24);
         const hasCreditMarker = row.credits.some(
           (expiresAtMs) => expiresAtMs >= startMs && expiresAtMs <= endMs
@@ -849,6 +864,21 @@ export function QuotaForecast({
                 )}
               </span>
             </header>
+
+            {providerNotices.map(({ href, label, expectedMs, observedCount }) => (
+              <div key={href} className={styles.resetNotice} role="note" aria-label={name}>
+                <span>
+                  <strong>{label}</strong>
+                  {expectedMs !== undefined && <> · {formatCountdown(t, expectedMs, nowMs)}</>}
+                  {observedCount > 0 && (
+                    <> · {t('quota_forecast.notice_observed', { count: observedCount })}</>
+                  )}
+                </span>
+                <a href={href} target="_blank" rel="noopener noreferrer">
+                  SI Rumors
+                </a>
+              </div>
+            ))}
 
             <div className={styles.cardSummary}>
               <HoverCard
@@ -909,6 +939,7 @@ export function QuotaForecast({
             {view === 'remaining' ? (
               <RemainingChart
                 row={row}
+                noticeMarks={providerNotices.filter(({ atMs }) => atMs >= startMs && atMs <= endMs)}
                 tall={isTall(provider)}
                 night={night}
                 fromMs={startMs}

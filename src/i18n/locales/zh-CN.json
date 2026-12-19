@@ -1629,6 +1629,14 @@
     }
   },
   "quota_forecast": {
+    "notice_by": "已公告每周额度将于{{time}}或之前重置",
+    "notice_before": "已公告每周额度将于{{time}}之前重置",
+    "notice_around": "已公告每周额度将于{{time}}左右重置",
+    "notice_at": "已公告每周额度将于{{time}}重置",
+    "notice_expected": "已公告每周额度将于{{time}}重置",
+    "notice_announced": "每周额度重置公告发布于 {{time}}",
+    "notice_reported": "有报道称每周额度已提前恢复，报道时间 {{time}}",
+    "notice_observed": "本地观察到的每周额度提前恢复次数：{{count}}",
     "accounts": "{{count}} 个账号",
     "of": "共 {{capacity}}",
     "view_label": "图表",
