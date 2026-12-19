@@ -1634,6 +1634,14 @@
     }
   },
   "quota_forecast": {
+    "notice_by": "Объявлен недельный сброс не позднее {{time}}",
+    "notice_before": "Объявлен недельный сброс до {{time}}",
+    "notice_around": "Объявлен недельный сброс примерно в {{time}}",
+    "notice_at": "Объявлен недельный сброс в {{time}}",
+    "notice_expected": "Объявлен недельный сброс {{time}}",
+    "notice_announced": "Недельный сброс анонсирован {{time}}",
+    "notice_reported": "Сообщение о досрочном пополнении недельной квоты от {{time}}",
+    "notice_observed": "Досрочных пополнений недельной квоты здесь: {{count}}",
     "accounts_one": "{{count}} аккаунт",
     "accounts_few": "{{count}} аккаунта",
     "accounts_many": "{{count}} аккаунтов",

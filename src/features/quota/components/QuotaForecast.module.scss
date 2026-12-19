@@ -290,6 +290,27 @@
   color: var(--text-tertiary);
 }
 
+.resetNotice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+  margin: 8px 0;
+  padding: 6px 10px;
+  border-inline-start: 2px dashed var(--amber-color);
+  background: color-mix(in srgb, var(--amber-color) 8%, transparent);
+  color: var(--text-primary);
+  font-size: 13px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+
+  a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
 .cardSummary {
   display: flex;
   align-items: flex-end;

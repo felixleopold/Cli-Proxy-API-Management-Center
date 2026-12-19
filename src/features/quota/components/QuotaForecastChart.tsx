@@ -399,6 +399,7 @@ export interface CapacityMark {
 }
 
 export interface RemainingChartProps {
+  noticeMarks?: readonly { atMs: number; label: string }[];
   row: ForecastRow;
   /** About twice as tall, with ticks to match. */
   tall?: boolean;
@@ -555,6 +556,7 @@ const MIN_SELECTION_PX = 6;
 
 /** One pool's remaining quota: solid history, dashed projection inside its likely range. */
 export function RemainingChart({
+  noticeMarks = [],
   row,
   night,
   fromMs,
@@ -597,10 +599,11 @@ export function RemainingChart({
   const resetStops = useMemo(
     () =>
       [
+        ...noticeMarks.map((mark) => mark.atMs),
         ...row.resets.map((event) => event.atMs),
         ...row.capacityMarks.map((mark) => mark.atMs),
       ].sort((left, right) => left - right),
-    [row.resets, row.capacityMarks]
+    [row.resets, row.capacityMarks, noticeMarks]
   );
   const { hoverMs, setHoverMs, focusProps } = useScrub(fromMs, toMs, nowMs, resetStops);
   // A drag across the past in progress, as the instant it started and where it is now.
@@ -795,6 +798,15 @@ export function RemainingChart({
           tick: true,
           value: mark.delta,
           label: [mark.label, mark.detail, formats.short(mark.atMs)].filter(Boolean).join(' · '),
+        })),
+      ...noticeMarks
+        .filter((mark) => Math.abs(mark.atMs - t) <= resetTolerance)
+        .map((mark, index) => ({
+          key: `notice-${index}`,
+          color: 'var(--amber-color)',
+          tick: true,
+          value: 'SI Rumors',
+          label: mark.label,
         })),
       ...creditsNear(row.credits, t, creditTolerance, fromMs, toMs).map((expiresAtMs, index) => ({
         key: `credit-${index}`,
@@ -1005,6 +1017,19 @@ export function RemainingChart({
           <path className={`${styles.line} ${styles.selectionLine}`} d={linePath(selectionLine)} />
         )}
 
+        {noticeMarks.map(({ atMs, label }, index) => (
+          <g key={index} transform={`translate(${frame.x(atMs)}, ${frame.top})`} aria-hidden="true">
+            <title>{label}</title>
+            <line
+              y2={frame.baseY - frame.top}
+              stroke="var(--amber-color)"
+              strokeDasharray="4 3"
+              strokeWidth={1.5}
+            />
+            <path d="M-5 0 L5 0 L0 7 Z" fill="var(--amber-color)" />
+          </g>
+        ))}
+
         {resetMarks.map((mark) => (
           <g
             key={`${mark.x}-${mark.yTo}`}
@@ -1109,6 +1134,7 @@ export function RemainingChart({
               ];
             })(),
           })),
+          ...noticeMarks.map(({ atMs, label }) => ({ t: atMs, cells: [label, 'SI Rumors'] })),
           // Each reset with its accounts and how much they had used.
           ...row.resets
             .filter((event) => event.atMs >= fromMs && event.atMs <= toMs)

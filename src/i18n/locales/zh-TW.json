@@ -1655,6 +1655,14 @@
     }
   },
   "quota_forecast": {
+    "notice_by": "已公告每週額度將於{{time}}或之前重設",
+    "notice_before": "已公告每週額度將於{{time}}之前重設",
+    "notice_around": "已公告每週額度將於{{time}}左右重設",
+    "notice_at": "已公告每週額度將於{{time}}重設",
+    "notice_expected": "已公告每週額度將於{{time}}重設",
+    "notice_announced": "每週額度重設公告發布於 {{time}}",
+    "notice_reported": "據報每週額度已提前恢復，報導時間 {{time}}",
+    "notice_observed": "本地觀察到的每週額度提前恢復次數：{{count}}",
     "accounts": "{{count}} 個帳號",
     "of": "共 {{capacity}}",
     "view_label": "圖表",

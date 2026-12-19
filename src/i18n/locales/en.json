@@ -1631,6 +1631,14 @@
     }
   },
   "quota_forecast": {
+    "notice_by": "Announced weekly reset by {{time}}",
+    "notice_before": "Announced weekly reset before {{time}}",
+    "notice_around": "Announced weekly reset around {{time}}",
+    "notice_at": "Announced weekly reset at {{time}}",
+    "notice_expected": "Announced weekly reset {{time}}",
+    "notice_announced": "Weekly reset announced on {{time}}",
+    "notice_reported": "Early weekly refill reported on {{time}}",
+    "notice_observed": "Early weekly refills seen locally: {{count}}",
     "accounts_one": "{{count}} account",
     "accounts_other": "{{count}} accounts",
     "of": "of {{capacity}}",
